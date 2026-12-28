@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="An evidence-led wholesale customer segmentation project using Python, scikit-learn, and K-Means.">
+  <title>Wholesale Customer Segmentation</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #172a3a;
+      --muted: #526579;
+      --paper: #f5f8fa;
+      --white: #fff;
+      --line: #dce5eb;
+      --teal: #087f75;
+      --teal-dark: #075e59;
+      --mint: #e2f4ef;
+      --gold: #f0bf62;
+      --shadow: 0 16px 42px rgba(23, 42, 58, .08);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font: 16px/1.6 "Segoe UI", Arial, sans-serif;
+    }
+
+    a { color: var(--teal-dark); }
+    a:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+
+    .wrap { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
+
+    header {
+      padding: 22px 0;
+      background: var(--white);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .brand { color: var(--ink); font-weight: 750; text-decoration: none; letter-spacing: -.02em; }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 22px; }
+    .nav-links a { color: var(--muted); font-size: .92rem; text-decoration: none; }
+    .nav-links a:hover { color: var(--teal-dark); }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 92px 0 82px;
+      background: #102b3b;
+      color: var(--white);
+    }
+
+    .hero::after {
+      position: absolute;
+      top: -190px;
+      right: -80px;
+      width: 520px;
+      height: 520px;
+      border: 1px solid rgba(255,255,255,.16);
+      border-radius: 50%;
+      box-shadow: 0 0 0 55px rgba(255,255,255,.035), 0 0 0 110px rgba(255,255,255,.025);
+      content: "";
+    }
+
+    .hero-inner { position: relative; z-index: 1; max-width: 760px; }
+    .eyebrow { color: #a4e0d1; font-size: .78rem; font-weight: 750; letter-spacing: .14em; text-transform: uppercase; }
+    h1 { max-width: 720px; margin: 16px 0; font-size: clamp(2.5rem, 6vw, 4.7rem); line-height: 1.06; letter-spacing: -.055em; }
+    .hero p { max-width: 650px; color: #d4e0e7; font-size: 1.12rem; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+    .button { display: inline-block; padding: 11px 17px; border: 1px solid transparent; border-radius: 7px; background: var(--mint); color: #104c49; font-weight: 700; text-decoration: none; }
+    .button:hover { background: #ccebe2; }
+    .button.secondary { border-color: rgba(255,255,255,.38); background: transparent; color: var(--white); }
+    .button.secondary:hover { background: rgba(255,255,255,.1); }
+    .button.light { border-color: var(--line); background: var(--white); color: var(--teal-dark); }
+
+    main { padding-bottom: 64px; }
+    section { padding-top: 66px; }
+    .section-heading { max-width: 680px; margin-bottom: 26px; }
+    h2 { margin: 0 0 9px; font-size: clamp(1.7rem, 3vw, 2.3rem); line-height: 1.2; letter-spacing: -.035em; }
+    .section-heading p, .muted { color: var(--muted); }
+
+    .metrics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .metric, .card, .chart-card, .segment-card {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--white);
+      box-shadow: var(--shadow);
+    }
+    .metric { padding: 20px; }
+    .metric strong { display: block; color: var(--teal-dark); font-size: 1.9rem; line-height: 1.2; }
+    .metric span { color: var(--muted); font-size: .9rem; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .card, .segment-card { padding: 24px; }
+    .card h3, .segment-card h3 { margin: 0 0 8px; font-size: 1.15rem; }
+    .card p, .segment-card p { margin: 0; color: var(--muted); }
+    .segment-card { border-top: 4px solid var(--teal); }
+    .segment-card.gold { border-top-color: var(--gold); }
+    .segment-meta { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+    .segment-meta strong { color: var(--teal-dark); font-size: 1.45rem; }
+    .segment-card.gold .segment-meta strong { color: #92630d; }
+
+    .charts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .chart-card { overflow: hidden; }
+    .chart-card img { display: block; width: 100%; height: auto; background: #fff; }
+    .chart-card p { margin: 0; padding: 13px 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: .9rem; }
+
+    .callout { padding: 22px 24px; border-left: 4px solid var(--gold); border-radius: 8px; background: #fff7e6; color: #554622; }
+    .callout strong { color: #3e3218; }
+    .callout p { margin: 5px 0 0; }
+
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; counter-reset: step; }
+    .step { padding: 21px; border: 1px solid var(--line); border-radius: 10px; background: var(--white); }
+    .step::before { display: block; margin-bottom: 7px; color: var(--teal); font-weight: 800; counter-increment: step; content: "0" counter(step); }
+    .step h3 { margin: 0 0 6px; font-size: 1rem; }
+    .step p { margin: 0; color: var(--muted); font-size: .93rem; }
+
+    footer { padding: 28px 0; border-top: 1px solid var(--line); background: var(--white); color: var(--muted); font-size: .9rem; }
+    footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 24px; }
+
+    @media (max-width: 760px) {
+      .hero { padding: 68px 0 62px; }
+      .metrics { grid-template-columns: repeat(2, 1fr); }
+      .grid-2, .charts, .steps { grid-template-columns: 1fr; }
+      .nav { align-items: flex-start; flex-direction: column; }
+      .nav-links { gap: 15px; }
+    }
+
+    @media (max-width: 420px) {
+      .wrap { width: min(100% - 28px, 1120px); }
+      .metrics { gap: 9px; }
+      .metric { padding: 15px; }
+      .metric strong { font-size: 1.55rem; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="wrap nav" aria-label="Main navigation">
+      <a class="brand" href="#top">Wholesale Segmentation</a>
+      <div class="nav-links">
+        <a href="#results">Results</a>
+        <a href="#segments">Segments</a>
+        <a href="#method">Method</a>
+        <a href="#dashboard">Dashboard</a>
+      </div>
+    </nav>
+  </header>
+
+  <div class="hero" id="top">
+    <div class="wrap hero-inner">
+      <div class="eyebrow">Machine learning · Customer analytics</div>
+      <h1>Make wholesale buying patterns easier to see.</h1>
+      <p>An end-to-end project that groups customers by annual product spending, explains the resulting segments, and turns the findings into practical sales hypotheses.</p>
+      <div class="actions">
+        <a class="button" href="#results">Explore the results</a>
+        <a class="button secondary" href="https://github.com/abhishekreddy7671/wholesale_customer_segmentation_ml">View source on GitHub</a>
+      </div>
+    </div>
+  </div>
+
+  <main class="wrap">
+    <section id="results" aria-labelledby="results-title">
+      <div class="section-heading">
+        <h2 id="results-title">A clear baseline, not a black box</h2>
+        <p>The analysis uses the UCI Wholesale Customers dataset. K-Means with two clusters was selected based on measured fit, balanced segment sizes, and the practical trade-off between simplicity and detail.</p>
+      </div>
+      <div class="metrics">
+        <div class="metric"><strong>440</strong><span>wholesale customers</span></div>
+        <div class="metric"><strong>6</strong><span>annual spending features</span></div>
+        <div class="metric"><strong>2</strong><span>interpretable segments</span></div>
+        <div class="metric"><strong>0.290</strong><span>silhouette score (K-Means)</span></div>
+      </div>
+    </section>
+
+    <section id="segments" aria-labelledby="segments-title">
+      <div class="section-heading">
+        <h2 id="segments-title">Two distinct spending profiles</h2>
+        <p>Segment names describe relative purchasing patterns in this dataset; they do not assume a customer's business identity.</p>
+      </div>
+      <div class="grid-2">
+        <article class="segment-card">
+          <div class="segment-meta"><h3>Frozen and Fresh Buyers</h3><strong>252 customers</strong></div>
+          <p>Average total annual spend: 24,529 m.u. Relative strengths are Frozen and Fresh, with an opportunity to test broader Detergents and Paper cross-sells.</p>
+        </article>
+        <article class="segment-card gold">
+          <div class="segment-meta"><h3>Detergents, Grocery and Milk Buyers</h3><strong>188 customers</strong></div>
+          <p>Average total annual spend: 44,884 m.u. Grocery, Detergents and Paper, and Milk are the strongest relative categories; test recurring consumables bundles.</p>
+        </article>
+      </div>
+    </section>
+
+    <section aria-labelledby="charts-title">
+      <div class="section-heading">
+        <h2 id="charts-title">Spending patterns at a glance</h2>
+        <p>These charts are generated from the project's exploratory analysis and model-selection reports.</p>
+      </div>
+      <div class="charts">
+        <figure class="chart-card">
+          <img src="reports/figures/1_fresh_vs_grocery.png" alt="Scatter plot comparing annual Fresh and Grocery spending for wholesale customers.">
+          <figcaption><p>Fresh and Grocery spending vary independently across many customers.</p></figcaption>
+        </figure>
+        <figure class="chart-card">
+          <img src="reports/figures/2_channel_distribution.png" alt="Bar chart showing the dataset's Horeca and retail channel counts.">
+          <figcaption><p>Channel is used for descriptive profiling, not as a clustering feature.</p></figcaption>
+        </figure>
+        <figure class="chart-card">
+          <img src="reports/figures/k_silhouette.png" alt="Silhouette scores for K-Means models with different cluster counts.">
+          <figcaption><p>K=2 had the highest silhouette score in the tested K range.</p></figcaption>
+        </figure>
+        <figure class="chart-card">
+          <img src="reports/figures/5_correlation_heatmap.png" alt="Correlation heatmap for wholesale customer spending categories.">
+          <figcaption><p>Grocery, Milk, and Detergents and Paper show strong positive relationships.</p></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="method" aria-labelledby="method-title">
+      <div class="section-heading">
+        <h2 id="method-title">How the segments are built</h2>
+        <p>A repeatable pipeline keeps model training, validation, and new-customer predictions consistent.</p>
+      </div>
+      <div class="steps">
+        <article class="step"><h3>Validate the data</h3><p>Check required fields, numeric spending values, valid category codes, missing data, and duplicates.</p></article>
+        <article class="step"><h3>Transform spending</h3><p>Apply log1p to reduce skew, then standardize the six product-spend features.</p></article>
+        <article class="step"><h3>Compare and explain</h3><p>Evaluate K-Means, Ward clustering, and DBSCAN; inspect cluster profiles and model-fit metrics.</p></article>
+      </div>
+    </section>
+
+    <section id="dashboard" aria-labelledby="dashboard-title">
+      <div class="section-heading">
+        <h2 id="dashboard-title">Explore the interactive dashboard</h2>
+      </div>
+      <div class="callout">
+        <strong>This GitHub Pages site is a static project showcase.</strong>
+        <p>The full Python dashboard uses Streamlit and cannot run on GitHub Pages. To launch it locally, follow the setup instructions in the repository README. The project includes customer prediction, explainability, what-if analysis, segment insights, and a dataset explorer.</p>
+      </div>
+      <div class="actions">
+        <a class="button" href="https://github.com/abhishekreddy7671/wholesale_customer_segmentation_ml#setup-training--launch-instructions">Run the dashboard locally</a>
+        <a class="button light" href="https://github.com/abhishekreddy7671/wholesale_customer_segmentation_ml/blob/main/reports/interview_guide.md">Read the project guide</a>
+      </div>
+    </section>
+
+    <section aria-label="Dataset attribution">
+      <div class="callout">
+        <strong>Dataset attribution</strong>
+        <p>Cardoso, M. (2013), <a href="https://doi.org/10.24432/C5030X">Wholesale customers, UCI Machine Learning Repository</a>, licensed under CC BY 4.0. Segment recommendations are hypotheses to test, not proven business outcomes.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>Wholesale Customer Segmentation Engine · Python, scikit-learn, Streamlit</span>
+      <a href="https://github.com/abhishekreddy7671/wholesale_customer_segmentation_ml">Source repository</a>
+    </div>
+  </footer>
+</body>
+</html>
