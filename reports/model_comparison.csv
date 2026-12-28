@@ -1,0 +1,4 @@
+Model,Clusters,Silhouette,Davies_Bouldin,Noise_percent,Interpretability,New_customer_prediction,Metrics_note
+K-Means (K=2),2,0.2903,1.3515,0.0,Centroid averages on all customers; easy to explain,Yes (built-in predict),All 440 customers scored
+"Agglomerative (Ward, K=2)",2,0.2585,1.6004,0.0,Hierarchical merging on all customers; needs post-hoc profiling,No built-in predict,All 440 customers scored
+"DBSCAN (eps=0.9, min_samples=5)",3,0.2741,0.8102,36.4,Density groups plus noise outliers; harder to action,No built-in predict,Metrics exclude 36.4% noise points; NOT directly comparable with all-customer scores

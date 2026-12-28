@@ -1,0 +1,99 @@
+{
+  "0": {
+    "name": "Frozen and Fresh Buyers",
+    "characteristics": "Total spend is 0.74x the overall average (24,529 vs 33,226 m.u.). Dominant categories: Frozen (1.21x avg), Fresh (1.16x avg). Relatively low categories: Detergents (0.17x avg), Grocery (0.37x avg). All ratios: Fresh 1.16x average, Milk 0.41x average, Grocery 0.37x average, Frozen 1.21x average, Detergents_Paper 0.17x average, Delicassen 0.68x average.",
+    "dominant_categories": [
+      "Frozen",
+      "Fresh"
+    ],
+    "low_categories": [
+      "Detergents_Paper",
+      "Grocery",
+      "Milk",
+      "Delicassen"
+    ],
+    "ratio_to_overall": {
+      "Fresh": 1.16,
+      "Milk": 0.41,
+      "Grocery": 0.37,
+      "Frozen": 1.21,
+      "Detergents_Paper": 0.17,
+      "Delicassen": 0.68
+    },
+    "total_mean_spending": 24529.2,
+    "total_spend_ratio": 0.74,
+    "strategy": "Highlight cold-storage consistency, case-pack savings, and paired fresh-and-frozen orders. Test low-risk cross-sell offers in Detergents (currently 0.17x overall average) to expand basket breadth.",
+    "offers": [
+      "Fresh and frozen combo pack",
+      "Bulk frozen case-tier pricing",
+      "Trial starter pack for Detergents"
+    ],
+    "count": 252,
+    "percentage": 57.3,
+    "mean_spending": {
+      "Fresh": 13973.1,
+      "Milk": 2401.8,
+      "Grocery": 2918.7,
+      "Frozen": 3705.7,
+      "Detergents_Paper": 491.9,
+      "Delicassen": 1038.0
+    },
+    "channels": {
+      "Horeca": 244,
+      "Retail": 8
+    },
+    "regions": {
+      "Lisbon": 48,
+      "Oporto": 28,
+      "Other": 176
+    }
+  },
+  "1": {
+    "name": "Detergents, Grocery and Milk Buyers",
+    "characteristics": "Total spend is 1.35x the overall average (44,884 vs 33,226 m.u.). Dominant categories: Detergents (2.11x avg), Grocery (1.85x avg), Milk (1.79x avg). Relatively low categories: Frozen (0.72x avg). All ratios: Fresh 0.78x average, Milk 1.79x average, Grocery 1.85x average, Frozen 0.72x average, Detergents_Paper 2.11x average, Delicassen 1.43x average.",
+    "dominant_categories": [
+      "Detergents_Paper",
+      "Grocery",
+      "Milk",
+      "Delicassen"
+    ],
+    "low_categories": [
+      "Frozen"
+    ],
+    "ratio_to_overall": {
+      "Fresh": 0.78,
+      "Milk": 1.79,
+      "Grocery": 1.85,
+      "Frozen": 0.72,
+      "Detergents_Paper": 2.11,
+      "Delicassen": 1.43
+    },
+    "total_mean_spending": 44883.7,
+    "total_spend_ratio": 1.35,
+    "strategy": "Emphasize recurring consumables subscriptions and bundle non-food supplies with high-frequency orders. Test low-risk cross-sell offers in Frozen (currently 0.72x overall average) to expand basket breadth.",
+    "offers": [
+      "Grocery and detergent bundle",
+      "Bulk paper & cleaning subscription",
+      "Trial starter pack for Frozen"
+    ],
+    "count": 188,
+    "percentage": 42.7,
+    "mean_spending": {
+      "Fresh": 9355.9,
+      "Milk": 10346.4,
+      "Grocery": 14697.1,
+      "Frozen": 2222.5,
+      "Detergents_Paper": 6084.5,
+      "Delicassen": 2177.4
+    },
+    "channels": {
+      "Horeca": 54,
+      "Retail": 134
+    },
+    "regions": {
+      "Lisbon": 29,
+      "Oporto": 19,
+      "Other": 140
+    }
+  }
+}
